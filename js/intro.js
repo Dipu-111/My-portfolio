@@ -185,7 +185,11 @@
     pt = 0,
     burst = null;
 
-  function build(skip) {
+  // keepTime: rebuild the particles without restarting or skipping the animation
+  function build(skip, keepTime) {
+    // The light theme inverts the page, so the dots end up dark on a light background.
+    // Place them where the photo is dark instead of bright, so it still reads as a positive photo.
+    const light = document.documentElement.classList.contains("light");
     cancelAnimationFrame(raf);
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     last = 0;
@@ -226,7 +230,8 @@
             const nx = (x / sw - 0.5) / 0.4,
               ny = (y / sh - 0.45) / 0.54;
             const mask = Math.max(0, 1 - Math.pow(nx * nx + ny * ny, 2.6));
-            const a = Math.pow(Math.min(1, Math.max(0, (lum - 0.12) / 0.72)), 1.2) * mask;
+            const tone = light ? (0.9 - lum) / 0.72 : (lum - 0.12) / 0.72;
+            const a = Math.pow(Math.min(1, Math.max(0, tone)), 1.2) * mask;
             if (a < 0.08) continue;
             ps.push({
               tx: ox + x * gap + (Math.random() - 0.5) * gap * 0.9,
@@ -253,7 +258,7 @@
     for (let k = 0; k < stars; k++)
       ps.push({ star: true, sx: Math.random() * W, sy: Math.random() * H, a: 0.15 + Math.random() * 0.45, s: Math.random() < 0.15 ? 1.8 : 1.1, ph: Math.random() * 6.283 });
     reduce = mq.matches;
-    t0 = performance.now() - (skip || reduce ? 9500 : 0);
+    if (!keepTime) t0 = performance.now() - (skip || reduce ? 9500 : 0);
     const loop = () => {
       frame();
       if (!reduce && visible) raf = requestAnimationFrame(loop);
@@ -452,6 +457,15 @@
     rt = setTimeout(() => build(true), 200);
   });
   mq.addEventListener?.("change", run);
+
+  // theme switched: rebuild the photo for the new background, mid-animation or not
+  let wasLight = document.documentElement.classList.contains("light");
+  new MutationObserver(() => {
+    const light = document.documentElement.classList.contains("light");
+    if (light === wasLight || !ctx) return;
+    wasLight = light;
+    build(false, true);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
   Promise.all([img.decode().catch(() => {}), document.fonts ? document.fonts.ready : null]).then(run, run);
 })();
