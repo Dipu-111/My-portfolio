@@ -1,6 +1,6 @@
 // Intro: a dot bounces in, a stick drops to make "!", the letters of DIPENDRA tumble out,
 // scramble into place, and the photo streams together out of particles (about 8.5 s).
-// Reduced motion, or "Skip intro", jumps straight to the finished frame.
+// With reduced motion it jumps straight to the finished frame.
 
 (() => {
   const root = document.querySelector(".intro");
@@ -399,12 +399,6 @@
       build(false);
     }));
   }
-  function skip() {
-    stop();
-    resetLetters();
-    build(true);
-  }
-
   // the photo leans toward the pointer, and shatters where it passes
   root.addEventListener("pointermove", (e) => {
     const r = cv.getBoundingClientRect(),
@@ -431,7 +425,6 @@
     burst = { x: e.clientX - r.left, y: e.clientY - r.top, t: 0 };
   });
   $("#introReplay").addEventListener("click", run);
-  $("#introSkip").addEventListener("click", skip);
 
   // pause the loop while the intro is off screen
   new IntersectionObserver(([en]) => {
