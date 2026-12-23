@@ -8,6 +8,17 @@
   const WORD = "DIPENDRA";
   const PHOTO = "Myphoto.jpg";
   const DENSITY_GAP = 5; // px between photo particles (4 = dense, 6 = light)
+  // Shatter physics: the pointer blasts particles away, they bounce off the edges of
+  // the intro and a spring pulls each one back home.
+  const HIT_R = 150; // px around the pointer that gets hit
+  const PUSH = 42000; // outward acceleration at the pointer (px/s²)
+  const SPEED_BOOST = 26; // extra push per px/s of pointer speed, so fast swipes hit harder
+  const BURST_R = 320; // click / tap shatters this radius
+  const BURST_V = 2600; // px/s a click throws the nearest particles
+  const SPRING = 9; // pull back home (higher = snaps back faster)
+  const DAMP = 2.6; // friction (lower = more wobble on the way back)
+  const BOUNCE = 0.65; // speed kept when a particle hits an edge
+  const MAX_V = 4200;
 
   const $ = (s) => root.querySelector(s);
   const cv = $(".intro-canvas"),
@@ -168,7 +179,11 @@
     smy = 0,
     px = 0,
     py = 0,
-    reduce = false;
+    reduce = false,
+    pvx = 0,
+    pvy = 0,
+    pt = 0,
+    burst = null;
 
   function build(skip) {
     cancelAnimationFrame(raf);
@@ -225,6 +240,9 @@
               z: 0.4 + Math.random() * 0.6,
               ox: 0,
               oy: 0,
+              vx: 0,
+              vy: 0,
+              j: (Math.random() - 0.5) * 1.1, // scatter angle, so the shards don't fly in lockstep
             });
           }
       } catch (e) {
@@ -263,7 +281,14 @@
       smx += (mx - smx) * lerp;
       smy += (my - smy) * lerp;
     }
-    const R = 110;
+    const dtp = Math.min(dt, 1 / 30);
+    // pointer speed fades out when it stops moving
+    if (now - pt > 60) {
+      pvx *= 0.8;
+      pvy *= 0.8;
+    }
+    const pSpeed = Math.min(4000, Math.hypot(pvx, pvy));
+    const bursting = burst && burst.t <= now;
     const tpx = smx == null ? 0 : (smx - W / 2) * -0.012,
       tpy = smx == null ? 0 : (smy - H / 2) * -0.012;
     px += (tpx - px) * slow;
@@ -281,26 +306,77 @@
         x = p.sx + (p.tx - p.sx) * e + Math.sin(t * 0.0005 + p.ph) * w + px * p.z * e;
         y = p.sy + (p.ty - p.sy) * e + Math.cos(t * 0.0004 + p.ph) * w + py * p.z * e;
         a = p.a * fade * (0.3 + 0.7 * sm(k));
-        let qx = 0,
-          qy = 0;
-        if (smx != null && e > 0.85) {
-          const dx = x - smx,
-            dy = y - smy,
-            dd = Math.sqrt(dx * dx + dy * dy);
-          if (dd < R && dd > 0.01) {
-            const f = sm(1 - dd / R) * 30;
-            qx = (dx / dd) * f;
-            qy = (dy / dd) * f;
+        if (e > 0.85) {
+          // home position for this frame, before the shatter offset
+          const bx = x,
+            by = y;
+          if (mx != null) {
+            const dx = bx + p.ox - mx,
+              dy = by + p.oy - my,
+              d2 = dx * dx + dy * dy;
+            if (d2 < HIT_R * HIT_R && d2 > 0.01) {
+              const dd = Math.sqrt(d2),
+                f = sm(1 - dd / HIT_R),
+                ang = Math.atan2(dy, dx) + p.j;
+              const acc = (PUSH + pSpeed * SPEED_BOOST) * f * p.z * dtp;
+              p.vx += Math.cos(ang) * acc + pvx * f * 0.35 * dtp * 60;
+              p.vy += Math.sin(ang) * acc + pvy * f * 0.35 * dtp * 60;
+            }
+          }
+          if (bursting) {
+            const dx = bx + p.ox - burst.x,
+              dy = by + p.oy - burst.y,
+              d2 = dx * dx + dy * dy;
+            if (d2 < BURST_R * BURST_R) {
+              const dd = Math.sqrt(d2) || 1,
+                f = 1 - dd / BURST_R,
+                ang = Math.atan2(dy, dx) + p.j,
+                v = BURST_V * f * p.z * (0.6 + Math.random() * 0.8);
+              p.vx += Math.cos(ang) * v;
+              p.vy += Math.sin(ang) * v;
+            }
+          }
+          if (p.vx || p.vy || p.ox || p.oy) {
+            // spring back home, with friction
+            p.vx += (-SPRING * p.ox - DAMP * p.vx) * dtp;
+            p.vy += (-SPRING * p.oy - DAMP * p.vy) * dtp;
+            const sp = Math.hypot(p.vx, p.vy);
+            if (sp > MAX_V) {
+              p.vx *= MAX_V / sp;
+              p.vy *= MAX_V / sp;
+            }
+            p.ox += p.vx * dtp;
+            p.oy += p.vy * dtp;
+            // bounce off the edges of the intro (only for particles whose home is on screen)
+            if (bx >= 0 && bx <= W) {
+              if (bx + p.ox < 0) {
+                p.ox = -bx;
+                p.vx = Math.abs(p.vx) * BOUNCE;
+              } else if (bx + p.ox > W) {
+                p.ox = W - bx;
+                p.vx = -Math.abs(p.vx) * BOUNCE;
+              }
+            }
+            if (by >= 0 && by <= H) {
+              if (by + p.oy < 0) {
+                p.oy = -by;
+                p.vy = Math.abs(p.vy) * BOUNCE;
+              } else if (by + p.oy > H) {
+                p.oy = H - by;
+                p.vy = -Math.abs(p.vy) * BOUNCE;
+              }
+            }
+            // settled: stop doing work for this particle
+            if (Math.abs(p.ox) < 0.05 && Math.abs(p.oy) < 0.05 && Math.abs(p.vx) < 1 && Math.abs(p.vy) < 1) p.ox = p.oy = p.vx = p.vy = 0;
           }
         }
-        p.ox += (qx - p.ox) * lerp;
-        p.oy += (qy - p.oy) * lerp;
         x += p.ox;
         y += p.oy;
       }
       if (a <= 0.02) continue;
       buckets[Math.min(B - 1, Math.floor(a * B))].push(x, y, p.s);
     }
+    if (bursting) burst = null;
     for (let b = 0; b < B; b++) {
       const arr = buckets[b];
       if (!arr.length) continue;
@@ -324,13 +400,31 @@
     build(true);
   }
 
-  // the particles follow the pointer, and push away from it
+  // the photo leans toward the pointer, and shatters where it passes
   root.addEventListener("pointermove", (e) => {
-    const r = cv.getBoundingClientRect();
-    mx = e.clientX - r.left;
-    my = e.clientY - r.top;
+    const r = cv.getBoundingClientRect(),
+      x = e.clientX - r.left,
+      y = e.clientY - r.top,
+      now = performance.now();
+    if (mx != null && now > pt) {
+      const k = 1000 / Math.max(8, now - pt);
+      pvx = pvx * 0.5 + (x - mx) * k * 0.5;
+      pvy = pvy * 0.5 + (y - my) * k * 0.5;
+    }
+    mx = x;
+    my = y;
+    pt = now;
   });
-  root.addEventListener("pointerleave", () => (mx = null));
+  root.addEventListener("pointerleave", () => {
+    mx = null;
+    pvx = pvy = 0;
+  });
+  // click or tap: a bigger burst
+  root.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("a, button")) return;
+    const r = cv.getBoundingClientRect();
+    burst = { x: e.clientX - r.left, y: e.clientY - r.top, t: 0 };
+  });
   $("#introReplay").addEventListener("click", run);
   $("#introSkip").addEventListener("click", skip);
 
