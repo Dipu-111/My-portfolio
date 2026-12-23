@@ -1,6 +1,6 @@
 // Phone app screens rebuilt from the Flutter code (SFA, CRM, ESS, PB Smart, SVM), with
 // demo data only, plus the tap actions that make them interactive.
-// Loaded before main.js; both are classic scripts sharing one global scope.
+// Loaded before site.js; both are classic scripts sharing one global scope.
 
 // ---------- Material icons used by the rebuilt app screens ----------
 const ICONS = {

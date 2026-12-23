@@ -11,596 +11,523 @@
     <meta name="theme-color" content="#0b0e16" />
 
     <!-- Open Graph / social preview -->
-    <meta
-      property="og:title"
-      content="Dipendra Pandey | Flutter Full-Stack Developer"
-    />
+    <meta property="og:title" content="Dipendra Pandey | Flutter Full-Stack Developer" />
     <meta
       property="og:description"
       content="Flutter developer at Power Brains. 2+ years of Flutter, 5 enterprise apps: SFA, CRM, ESS, PB Smart ERP and a service management app built solo."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://www.dipendra-pandey.com.np/preview.png"
-    />
+    <meta property="og:image" content="https://www.dipendra-pandey.com.np/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content="https://www.dipendra-pandey.com.np" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Dipendra Pandey | Flutter Full-Stack Developer"
-    />
-    <meta
-      name="twitter:description"
-      content="Flutter developer at Power Brains building enterprise mobile apps end-to-end."
-    />
-    <meta
-      name="twitter:image"
-      content="https://www.dipendra-pandey.com.np/preview.png"
-    />
+    <meta name="twitter:title" content="Dipendra Pandey | Flutter Full-Stack Developer" />
+    <meta name="twitter:description" content="Flutter developer at Power Brains building enterprise mobile apps end-to-end." />
+    <meta name="twitter:image" content="https://www.dipendra-pandey.com.np/preview.png" />
 
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e16'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%2357d687'%3EDP%3C/text%3E%3C/svg%3E"
     />
 
-    <!-- Fonts + data -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" href="projects.json" as="fetch" crossorigin />
+    <link rel="preload" href="Myphoto.jpg" as="image" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/stage.css" />
+    <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/app-screens.css" />
 
-    <!-- Scripts (deferred, run in order after the page is parsed) -->
-    <script src="js/app-screens.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/theme.js" defer></script>
-    <!-- Apply the visitor's saved theme before first paint, so there's no flash -->
+    <!-- Apply the saved theme before first paint, so there's no flash -->
     <script>
       try {
-        const saved = JSON.parse(localStorage.getItem("dp-theme") || "{}");
-        if (saved.theme === "light") document.documentElement.dataset.theme = "light";
-        if (saved.accent && saved.accent !== "green") document.documentElement.dataset.accent = saved.accent;
+        if (JSON.parse(localStorage.getItem("dp-theme") || "{}").theme === "light")
+          document.documentElement.classList.add("light");
       } catch (e) {}
     </script>
+    <script src="js/app-screens.js" defer></script>
+    <script src="js/intro.js" defer></script>
+    <script src="js/site.js" defer></script>
   </head>
 
   <body>
-    <!-- Page-wide spotlight that follows the mouse, in the current accent colour -->
-    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <a class="skip" href="#about">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-    <!-- ============ NAV ============ -->
-    <header class="nav">
-      <div class="container nav-inner">
-        <a href="#top" class="brand" aria-label="Back to top">DP</a>
-        <nav class="nav-links" aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#more">Apps</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="sync" id="sync" title="Scroll progress">
-          <svg viewBox="0 0 18 18" aria-hidden="true">
-            <circle class="track" cx="9" cy="9" r="7" />
-            <circle class="prog" id="syncRing" cx="9" cy="9" r="7" />
-          </svg>
-          <span id="syncText">Offline</span>
-        </div>
-        <a
-          href="Dipendra_Pandey_CV.pdf"
-          class="nav-cv"
-          download
-          aria-label="Download CV (PDF)"
-          >CV ↓</a
-        >
-        <button
-          type="button"
-          class="theme-btn"
-          id="themeBtn"
-          aria-label="Theme and colours"
-          aria-expanded="false"
-          aria-controls="themePanel"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"
-            />
-          </svg>
+    <!-- ============ HEADER ============ -->
+    <header class="hd">
+      <a class="brand" href="#top" aria-label="Dipendra Pandey, back to top">
+        <span class="dp">DP</span><span class="brand-name">Dipendra Pandey</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Sections">
+        <a class="tab" href="#about">About</a>
+        <a class="tab" href="#work">Work</a>
+        <a class="tab" href="#experience">Experience</a>
+        <a class="tab" href="#hiring">Hiring</a>
+        <a class="tab" href="#contact">Contact</a>
+      </nav>
+      <div class="hd-actions">
+        <button class="ib search" type="button" id="cmdBtn" aria-label="Search the site (Ctrl K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <kbd>Ctrl K</kbd>
         </button>
-      </div>
-
-      <!-- Theme panel: dark/light, accent colour, reset (js/theme.js) -->
-      <div class="theme-panel" id="themePanel" role="dialog" aria-label="Theme and colours" hidden>
-        <div class="tp-row">
-          <span class="tp-label">Theme</span>
-          <div class="tp-seg">
-            <button type="button" data-set-theme="dark">Dark</button>
-            <button type="button" data-set-theme="light">Light</button>
-          </div>
-        </div>
-        <div class="tp-row">
-          <span class="tp-label">Accent</span>
-          <div class="tp-swatches">
-            <button type="button" data-set-accent="green" aria-label="Green (original)"></button>
-            <button type="button" data-set-accent="blue" aria-label="Blue"></button>
-            <button type="button" data-set-accent="purple" aria-label="Purple"></button>
-            <button type="button" data-set-accent="orange" aria-label="Orange"></button>
-            <button type="button" data-set-accent="pink" aria-label="Pink"></button>
-            <button type="button" data-set-accent="cyan" aria-label="Cyan"></button>
-          </div>
-        </div>
-        <button type="button" class="tp-reset" id="themeReset">↺ Reset to original</button>
+        <button class="ib round" type="button" id="themeBtn" aria-pressed="false" aria-label="Light theme">
+          <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        </button>
+        <a class="btn outline small hide-sm" href="Dipendra_Pandey_CV.pdf">Download CV</a>
+        <a class="btn solid small hide-sm" href="#contact" data-magnetic>Say hi</a>
+        <button class="ib" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1h14M1 9h9"></path></svg>
+          <span class="hide-xs">Menu</span>
+        </button>
       </div>
     </header>
 
-    <!-- ============ PAGE TIMELINE (wide screens): fills as you scroll, one dot per section ============ -->
-    <nav class="rail" aria-label="Page progress">
-      <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
-      <a href="#work"><i></i><span>Work</span></a>
-      <a href="#more"><i></i><span>Apps</span></a>
-      <a href="#experience"><i></i><span>Experience</span></a>
-      <a href="#about"><i></i><span>About</span></a>
-      <a href="#contact"><i></i><span>Contact</span></a>
-    </nav>
-
-    <!-- ============ STORY: hero, the exploding stack, then one scene per work app ============ -->
-    <main id="top" class="container">
-      <section class="story" id="story">
-        <div class="steps" id="steps">
-          <!-- Scene 1: arrival -->
-          <article class="step on" data-kind="intro">
-            <a href="#contact" class="open-badge"
-              ><i></i>Open to Flutter roles &amp; freelance work</a
-            >
-            <div class="eyebrow">
-              Flutter Developer @ Power Brains · Kathmandu
-            </div>
-            <h1>Hi, I'm <span class="hl">Dipendra Pandey</span>.</h1>
-            <p>
-              I build mobile apps end-to-end: Flutter on the front, Flask APIs
-              and Oracle/MySQL on the back. Right now I work on four production
-              apps in an enterprise ERP, and I built a service management app
-              for a client on my own.
-            </p>
-            <div class="hero-btns">
-              <a href="#contact" class="btn">Say hi</a>
-              <a href="Dipendra_Pandey_CV.pdf" class="btn ghost" download
-                >Download CV</a
-              >
-              <a href="#more" class="btn ghost">More apps ↓</a>
-            </div>
-            <div class="stats">
-              <div><b>2+</b><span>years Flutter</span></div>
-              <div><b>15+</b><span>client companies</span></div>
-              <div><b>Jan '26</b><span>at Power Brains</span></div>
-            </div>
-            <div class="jump" id="jump"><span>Featured work:</span></div>
-            <div class="scroll-cue">scroll to unlock ↓</div>
-          </article>
-
-          <!-- Scene 2: the explode -->
-          <article class="step" data-kind="stack">
-            <div class="eyebrow">// what's inside an app</div>
-            <h2>Every app is four layers deep.</h2>
-            <p>
-              Most developers own one of them. I build all four, from the pixels
-              in Flutter down to the rows in Oracle.
-            </p>
-            <ul class="layer-list">
-              <li>
-                <b>UI</b>Flutter &amp; Dart: screens, animations, offline-first
-                UX
-              </li>
-              <li>
-                <b>STATE</b>Riverpod (also GetX &amp; Provider) keeping data in
-                sync
-              </li>
-              <li><b>API</b>Flask REST endpoints I design and ship myself</li>
-              <li><b>DATA</b>Oracle and MySQL schemas, queries and sync</li>
-            </ul>
-            <p class="note">
-              Endpoint and table names on the layers are illustrative; app
-              screens use demo data.
-            </p>
-          </article>
-
-          <div id="work"></div>
-          <!-- Scenes 3+: one per featured app, built by main.js from projects.json -->
+    <main>
+      <!-- ============ INTRO (particle photo, see js/intro.js) ============ -->
+      <section class="intro" id="top" aria-labelledby="introTitle">
+        <div class="intro-glow" aria-hidden="true"></div>
+        <div class="intro-spot" aria-hidden="true"></div>
+        <canvas class="intro-canvas" aria-hidden="true"></canvas>
+        <div class="intro-word">
+          <h1 id="introTitle">
+            <span class="sr-only">Dipendra Pandey, Flutter developer</span>
+            <span class="intro-letters" aria-hidden="true">DIPENDRA</span>
+            <span class="intro-stick" aria-hidden="true"></span>
+            <span class="intro-dot" aria-hidden="true"></span>
+          </h1>
+          <div class="intro-sub">
+            <p>Flutter <em>Developer</em></p>
+            <a href="#contact"><span class="pulse"></span>Open to work · Say hi</a>
+          </div>
         </div>
+        <div class="intro-ctrl">
+          <button class="chip-btn" type="button" id="introSkip">Skip intro</button>
+          <button class="chip-btn" type="button" id="introReplay">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+            Replay
+          </button>
+        </div>
+      </section>
 
-        <!-- The sticky 3D phone (styles in css/stage.css) -->
-        <div class="stage" id="stage">
-          <div class="glow"></div>
-          <div class="tap-hint" id="tapHint">
-            👆 tap the phone, the screens work
-          </div>
-          <div class="sat" data-s="0"><div>SFA</div></div>
-          <div class="sat" data-s="1"><div>CRM</div></div>
-          <div class="sat" data-s="2"><div>ESS</div></div>
+      <div class="ticker" aria-label="Tech I use: Flutter, Dart, Riverpod, Flask, Oracle, MySQL, Django REST, Hive, GetX, Freezed, GitHub Actions">
+        <div class="ticker-track" aria-hidden="true">
+          <span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Flask</span><span>Oracle</span><span>MySQL</span><span>Django REST</span><span>Hive</span><span>GetX</span><span>Freezed</span><span>GitHub Actions</span>
+          <span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Flask</span><span>Oracle</span><span>MySQL</span><span>Django REST</span><span>Hive</span><span>GetX</span><span>Freezed</span><span>GitHub Actions</span>
+        </div>
+      </div>
 
-          <div class="tilt" id="tilt">
-            <div class="stack" id="stack">
-              <!-- layers bottom → top: Data, API, State, UI -->
-              <div class="layer l-db">
-                <div class="pane">
-                  <div class="pane-title">
-                    Oracle · <span data-f="table">visits</span>
-                  </div>
-                  <div class="db-row head">
-                    <span>ID</span><span>NAME</span><span>AMT</span>
-                  </div>
-                  <div class="db-row">
-                    <span>101</span><span>Shrestha Tr.</span><span>4,200</span>
-                  </div>
-                  <div class="db-row">
-                    <span>102</span><span>New Road M.</span><span>1,850</span>
-                  </div>
-                  <div class="db-row">
-                    <span>103</span><span>Himal Store</span><span>960</span>
-                  </div>
-                  <div class="db-row">
-                    <span>104</span><span>Bagmati Ph.</span><span>7,300</span>
-                  </div>
-                  <div class="db-row">
-                    <span>105</span><span>Lumbini Ag.</span><span>2,140</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="layer l-api">
-                <div class="pane">
-                  <div class="pane-title">REST API · sample</div>
-                  <div data-f="api"></div>
-                  <div class="wire">
-                    <i class="pkt"></i><i class="pkt"></i><i class="pkt"></i>
-                  </div>
-                  <div class="wire offset">
-                    <i class="pkt"></i><i class="pkt"></i>
-                  </div>
-                </div>
-              </div>
-
-              <div class="layer l-state">
-                <div class="pane">
-                  <div class="pane-title">State graph</div>
-                  <svg
-                    class="state-svg"
-                    viewBox="0 0 200 240"
-                    aria-hidden="true"
-                  >
-                    <g class="edges">
-                      <line x1="100" y1="30" x2="45" y2="100" />
-                      <line x1="100" y1="30" x2="155" y2="100" />
-                      <line x1="45" y1="100" x2="60" y2="180" />
-                      <line x1="155" y1="100" x2="140" y2="180" />
-                      <line x1="45" y1="100" x2="140" y2="180" />
-                    </g>
-                    <g class="nodes">
-                      <circle cx="100" cy="30" r="13" />
-                      <circle cx="45" cy="100" r="11" />
-                      <circle cx="155" cy="100" r="11" />
-                      <circle cx="60" cy="180" r="9" />
-                      <circle cx="140" cy="180" r="9" />
-                    </g>
-                    <g class="names">
-                      <text x="100" y="58">appState</text>
-                      <text x="45" y="126">repo</text>
-                      <text x="155" y="126">sync</text>
-                      <text x="60" y="204">cache</text>
-                      <text x="140" y="204">ui</text>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="layer l-ui">
-                <div class="phone-face">
-                  <div class="screen">
-                    <div class="notch"></div>
-                    <div class="glare" id="glare"></div>
-                    <div class="screen-inner" id="screen"></div>
-                  </div>
-                </div>
-              </div>
+      <!-- ============ 01 ABOUT ============ -->
+      <section class="sec" id="about">
+        <div class="wrap about">
+          <div class="about-main">
+            <div class="eyebrow"><span>(About)</span><i></i><span>01</span></div>
+            <p class="statement" data-words data-hi="Flutter,Flask,Oracle/MySQL,four,production,apps,on,my,own." data-hi-from="30">I build mobile apps end-to-end: Flutter on the front, Flask APIs and Oracle/MySQL on the back. Right now I work on four production apps in an enterprise ERP, and I built a service management app for a client on my own.</p>
+            <div class="row-gap">
+              <a class="btn solid" href="#contact" data-magnetic>Say hi</a>
+              <a class="btn outline" href="Dipendra_Pandey_CV.pdf">Download CV</a>
+              <span class="status"><span class="pulse"></span>Open to Flutter roles &amp; freelance work</span>
             </div>
           </div>
+          <figure class="about-photo">
+            <div class="photo-frame">
+              <div class="parallax"><img src="Myphoto.jpg" alt="Dipendra Pandey" width="717" height="960" /></div>
+              <span class="photo-tag">Kathmandu, Nepal</span>
+            </div>
+            <figcaption><b>Dipendra Pandey</b><span>Flutter full-stack developer</span></figcaption>
+          </figure>
+        </div>
+        <dl class="wrap stats">
+          <div class="count"><dt>years of Flutter</dt><dd><span class="static">2+</span><span class="anim" style="--to: 2">+</span></dd></div>
+          <div class="count"><dt>production apps</dt><dd><span class="static">5</span><span class="anim" style="--to: 5"></span></dd></div>
+          <div class="count"><dt>client companies use them</dt><dd><span class="static">15+</span><span class="anim" style="--to: 15">+</span></dd></div>
+          <div><dt>joined Power Brains</dt><dd>Jan '26</dd></div>
+        </dl>
+      </section>
 
-          <!-- Layer labels, pinned to each layer's edge from main.js -->
-          <div class="lbls">
-            <div class="lbl db">
-              <b>Data</b><span data-f="data">Oracle · MySQL</span>
+      <!-- ============ 02 WORK (cards built from projects.json in js/site.js) ============ -->
+      <section class="sec work" id="work" aria-labelledby="workTitle">
+        <div class="wrap">
+          <div class="work-head">
+            <p class="mono-dim">02 / what I've shipped</p>
+            <h2 id="workTitle" class="grad">Work</h2>
+            <p>Four production apps at Power Brains, and one I built alone for a client. Tap the phones, they're the real screens rebuilt.</p>
+          </div>
+          <div class="wk-pin">
+            <div class="wk-stage" id="wkStage"></div>
+          </div>
+          <div class="more" id="more">
+            <div class="more-head">
+              <h3>More apps</h3>
+              <p>Personal projects, code on GitHub</p>
             </div>
-            <div class="lbl">
-              <b>API</b><span data-f="apiName">Flask REST</span>
+            <div class="more-grid" id="moreGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 HOW I WORK ============ -->
+      <section class="sec alt">
+        <div class="wrap process">
+          <div class="process-intro">
+            <div class="eyebrow"><span>(How I work)</span><i></i><span>03</span></div>
+            <h2 class="h-lg">Every app is four layers deep. Most developers own one of them. <span class="dim">I build all four, from the pixels in Flutter down to the rows in Oracle.</span></h2>
+            <p class="lede">I like owning a feature end to end. When something breaks in the field, I want to be able to trace it through every layer.</p>
+          </div>
+          <ol class="steps">
+            <li><span class="num">01</span><div><h3 style="color: #57d687">UI</h3><p>Flutter &amp; Dart</p></div><p class="what">Screens, animations and offline-first UX.</p></li>
+            <li><span class="num">02</span><div><h3 style="color: #4fd1c5">State</h3><p>Riverpod, also GetX &amp; Provider</p></div><p class="what">Keeping data in sync across screens.</p></li>
+            <li><span class="num">03</span><div><h3 style="color: #6aa8ff">API</h3><p>Flask REST</p></div><p class="what">Endpoints I design and ship myself, with JWT auth and central error handling.</p></li>
+            <li><span class="num">04</span><div><h3 style="color: #f2b84b">Data</h3><p>Oracle and MySQL</p></div><p class="what">Schemas, bind-variable queries and sync.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 04 EXPERIENCE ============ -->
+      <section class="sec exp" id="experience">
+        <div class="wrap">
+          <div class="eyebrow"><span>(Experience)</span><i></i><span>04</span></div>
+          <div class="exp-head">
+            <div>
+              <h2 class="h-xl">The story so far</h2>
+              <p>Flutter Full-Stack Developer at <b>Power Brains, Kathmandu</b> · Jan 2026 – Present</p>
             </div>
-            <div class="lbl">
-              <b>State</b><span data-f="state">Riverpod</span>
+            <div class="arrows">
+              <button class="arrow" type="button" id="expPrev" aria-label="Previous milestone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg></button>
+              <button class="arrow" type="button" id="expNext" aria-label="Next milestone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
             </div>
-            <div class="lbl">
-              <b>UI</b><span data-f="ui">Flutter &amp; Dart</span>
+          </div>
+        </div>
+        <ol class="exp-row" id="expRow" tabindex="0" aria-label="Milestones, scroll sideways">
+          <li class="ms is-on"><div class="ms-top"><span class="yr">2022</span><span class="ms-tag">Education</span></div><div class="ms-body"><span class="when">Amrit Campus, Tribhuvan University</span><h3>Started B.Sc. CSIT</h3><p>Computer Science and IT, where I picked up Flutter and started building apps on the side.</p></div></li>
+          <li class="ms"><div class="ms-top"><span class="yr">2026</span><span class="ms-tag">Joined</span></div><div class="ms-body"><span class="when">January · Power Brains, Kathmandu</span><h3>Flutter Full-Stack Developer</h3><p>Building the Flutter apps and Flask APIs of a multi-module enterprise ERP (SFA, CRM, ESS and PB Smart), each used by 5 to 15+ client companies with hundreds of users on Android and iOS.</p></div></li>
+          <li class="ms"><div class="ms-top"><span class="yr">2026</span><span class="ms-tag">Backend</span></div><div class="ms-body"><span class="when">Power Brains · backend</span><h3>Hardened the Flask APIs</h3><p>Flask REST APIs over Oracle with JWT auth, a central exception handler, error logging to file and bind-variable SQL against SQL injection.</p></div></li>
+          <li class="ms"><div class="ms-top"><span class="yr">2026</span><span class="ms-tag">Shipping</span></div><div class="ms-body"><span class="when">Power Brains · release</span><h3>One app for every client</h3><p>Moved the CRM/SFA and ERP apps from a separate build per client to one app each with service-name login, plus in-app updates: the app downloads the new APK and installs itself with open_filex.</p></div></li>
+          <li class="ms"><div class="ms-top"><span class="yr">2026</span><span class="ms-tag">Solo</span></div><div class="ms-body"><span class="when">Client project · solo</span><h3>Shipped PB Service Management</h3><p>Built the app and API on my own: QR rent collection, customer reports and gate ticket validation, with module-wise user rights.</p></div></li>
+          <li class="ms"><div class="ms-top"><span class="yr">2026</span><span class="ms-tag">Now</span></div><div class="ms-body"><span class="when">Amrit Campus</span><h3>Graduating B.Sc. CSIT</h3><p>Final year, graduating 2026, while shipping production apps full time.</p></div></li>
+        </ol>
+        <div class="wrap">
+          <div class="ruler" aria-hidden="true">
+            <i class="ticks"></i><i class="track"></i><i class="fill" id="expFill"></i>
+            <div class="years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span class="now">2026 · now</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 STACK ============ -->
+      <section class="sec">
+        <div class="wrap">
+          <div class="eyebrow"><span>(Stack)</span><i></i><span>05</span></div>
+          <div class="stack-rows">
+            <div><span>Mobile</span><p>Flutter, Dart, Riverpod, GetX, Provider, Freezed</p></div>
+            <div><span>Backend &amp; data</span><p>Flask, Django REST, Oracle, MySQL, SQLite, Hive</p></div>
+            <div><span>Tools &amp; workflow</span><p>GitHub, GitLab, GitHub Actions, Postman, Figma</p></div>
+            <div><span>Currently learning</span><p>Swift &amp; SwiftUI, system design, advanced Flutter animations, CI/CD with GitHub Actions</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 ACTIVITY ============ -->
+      <section class="sec" id="activity">
+        <div class="wrap">
+          <div class="eyebrow"><span>(Activity)</span><i></i><span>06</span></div>
+          <div class="split-head">
+            <h2 class="h-lg">Proof of work, <span class="dim">and what I do when I'm not shipping.</span></h2>
+            <p class="small-dim">Pulled from the public GitHub, GitLab and chess.com APIs when you open the page.</p>
+          </div>
+          <div class="ac-grid">
+            <article class="card ac-gh">
+              <div class="ac-top">
+                <div class="ac-id">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg>
+                  <div><b>GitHub · personal projects</b><span class="mono-dim">@Dipu-111</span></div>
+                </div>
+                <dl class="ac-stats">
+                  <div><dt>contributions, last 12 months</dt><dd id="ghTotal">52</dd></div>
+                  <div><dt>active days</dt><dd id="ghDays">17</dd></div>
+                  <div><dt>public repos</dt><dd id="ghRepos">19</dd></div>
+                </dl>
+              </div>
+              <div class="heat-scroll">
+                <div class="heat">
+                  <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
+                  <div class="heat-grid" id="heatGrid" role="img" aria-label="GitHub contribution graph for the last 12 months"></div>
+                </div>
+              </div>
+              <div class="ac-foot">
+                <div class="langs">
+                  <div class="lang-bar" id="langBar" aria-hidden="true"></div>
+                  <ul id="langList"></ul>
+                </div>
+                <div class="heat-legend" aria-hidden="true">Less<i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>More</div>
+              </div>
+              <div class="repos" id="repoList"></div>
+            </article>
+
+            <article class="card ac-gl">
+              <div class="ac-id">
+                <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fc6d26" d="m23.6 9.6-.03-.09-3.2-8.36a.85.85 0 0 0-1.6.07l-2.16 6.63H7.4L5.24 1.22a.85.85 0 0 0-1.6-.07L.43 9.5l-.03.08a5.94 5.94 0 0 0 1.97 6.87l.01.01.03.02 4.86 3.64 2.4 1.82 1.47 1.1a.99.99 0 0 0 1.2 0l1.46-1.1 2.41-1.82 4.89-3.66.01-.01a5.94 5.94 0 0 0 1.97-6.86Z"></path></svg>
+                <div><b>GitLab · the day job</b><span class="mono-dim">@dipendra0404</span></div>
+              </div>
+              <p class="ac-big">My production work <span class="dim">lives in private company repos.</span></p>
+              <div class="hatch" aria-hidden="true"></div>
+              <p class="small-dim">The code for SFA, CRM, ESS, PB Smart and SVM belongs to Power Brains and its clients, so it isn't public. Ask me in an interview and I'll walk you through how they're built.</p>
+              <a class="btn outline" href="https://gitlab.com/dipendra0404">GitLab profile ↗</a>
+            </article>
+
+            <!-- Shown once CHESS_USER is set at the top of js/site.js -->
+            <article class="card ac-chess" id="chessCard" hidden>
+              <div class="ac-id">
+                <span class="chess-ico" aria-hidden="true">♞</span>
+                <div><b>chess.com · off the clock</b><a class="mono-dim" id="chessHandle" href="https://www.chess.com"></a></div>
+              </div>
+              <p class="ac-big">Thinking a few moves ahead, <span class="dim">on the board and in the codebase.</span></p>
+              <dl class="chess-grid">
+                <div><dt>Rapid</dt><dd data-chess="chess_rapid">—</dd></div>
+                <div><dt>Blitz</dt><dd data-chess="chess_blitz">—</dd></div>
+                <div><dt>Bullet</dt><dd data-chess="chess_bullet">—</dd></div>
+                <div><dt>Puzzles</dt><dd data-chess="tactics">—</dd></div>
+              </dl>
+              <p class="code-line"><span>GET</span> api.chess.com/pub/player/<span id="chessPath">{username}</span>/stats</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 FOR HIRING MANAGERS ============ -->
+      <section class="sec alt" id="hiring">
+        <div class="wrap hiring">
+          <div class="hire-top">
+            <div class="eyebrow"><span>(For hiring managers)</span><i></i><span>07</span></div>
+            <div class="split-head">
+              <h2 class="h-lg">Hiring? <span class="dim">Read this in 60 seconds.</span></h2>
+              <div class="switch" role="group" aria-label="Summary length">
+                <button type="button" aria-pressed="true" data-mode="short">60-second version</button>
+                <button type="button" aria-pressed="false" data-mode="long">Full details</button>
+              </div>
+            </div>
+            <ol class="facts" id="hireShort">
+              <li><span style="color: #57d687">01 · Role</span><b>Flutter full-stack developer at Power Brains, Kathmandu, since Jan 2026</b></li>
+              <li><span style="color: #ff9f43">02 · Shipped</span><b>Four production ERP apps in a team, plus a client app I built alone (app + API)</b></li>
+              <li><span style="color: #6aa8ff">03 · Stack</span><b>Flutter, Dart, Riverpod · Flask REST · Oracle and MySQL</b></li>
+              <li><span style="color: #f2b84b">04 · Education</span><b>B.Sc. CSIT, Amrit Campus (Tribhuvan University), graduating 2026</b></li>
+              <!-- Fill in, then remove "hidden" -->
+              <li hidden><span style="color: #b98cff">05 · Availability</span><b>[Notice period or start date]</b></li>
+            </ol>
+            <dl class="details" id="hireLong" hidden>
+              <div><dt>Current role</dt><dd>Flutter full-stack developer at Power Brains (enterprise ERP), Kathmandu, since January 2026.</dd></div>
+              <div><dt>Production apps</dt><dd>SFA, CRM, ESS and PB Smart, built in a team and used by 15+ client companies. SVM, built alone for a client: the Flutter app and its Flask API.</dd></div>
+              <div><dt>Front end</dt><dd>Flutter and Dart; Riverpod, BLoC, GetX and Provider; Freezed; Hive for offline-first storage.</dd></div>
+              <div><dt>Back end</dt><dd>Flask REST APIs with JWT auth and central error handling; Oracle and MySQL; some Django REST.</dd></div>
+              <div><dt>Platforms</dt><dd>Android, iOS and web builds from one codebase, including platform-specific fixes like PDF/Excel export on web.</dd></div>
+              <div><dt>Education</dt><dd>B.Sc. CSIT, Amrit Campus, Tribhuvan University. Started 2022, graduating 2026.</dd></div>
+              <div><dt>Location</dt><dd>Kathmandu, Nepal (UTC+5:45).</dd></div>
+            </dl>
+          </div>
+
+          <div class="faq-wrap">
+            <div class="faq-intro">
+              <h3 class="h-md">Questions recruiters ask me</h3>
+              <p class="small-dim">Short answers. If yours isn't here, the contact form is just below.</p>
+            </div>
+            <div class="faq" id="faq">
+              <div class="faq-q is-open"><h4><button type="button" aria-expanded="true" aria-controls="qa1" id="qb1">Can you build for both Android and iOS?<i aria-hidden="true">+</i></button></h4><div class="ans" id="qa1" role="region" aria-labelledby="qb1"><div><p>Yes. All five apps are Flutter, so one codebase ships to Android and iOS, and PB Smart also runs on the web.</p></div></div></div>
+              <div class="faq-q"><h4><button type="button" aria-expanded="false" aria-controls="qa2" id="qb2">Can you handle the backend too?<i aria-hidden="true">+</i></button></h4><div class="ans" id="qa2" role="region" aria-labelledby="qb2"><div><p>Yes. I write Flask REST APIs with JWT auth on Oracle and MySQL. For SVM I built the API myself, alongside the app.</p></div></div></div>
+              <div class="faq-q"><h4><button type="button" aria-expanded="false" aria-controls="qa3" id="qb3">Have you shipped to real users?<i aria-hidden="true">+</i></button></h4><div class="ans" id="qa3" role="region" aria-labelledby="qb3"><div><p>Yes. SFA, CRM, ESS and PB Smart are in production at Power Brains and used by 15+ client companies.</p></div></div></div>
+              <div class="faq-q"><h4><button type="button" aria-expanded="false" aria-controls="qa4" id="qb4">How do you work with a team?<i aria-hidden="true">+</i></button></h4><div class="ans" id="qa4" role="region" aria-labelledby="qb4"><div><p>Day to day in shared GitLab repos with the Power Brains team. My personal projects are on GitHub.</p></div></div></div>
+              <!-- Fill in these two answers, then remove "hidden" -->
+              <div class="faq-q" hidden><h4><button type="button" aria-expanded="false" aria-controls="qa5" id="qb5">Are you open to remote work?<i aria-hidden="true">+</i></button></h4><div class="ans" id="qa5" role="region" aria-labelledby="qb5"><div><p>[Your answer: remote, hybrid, relocation]</p></div></div></div>
+              <div class="faq-q" hidden><h4><button type="button" aria-expanded="false" aria-controls="qa6" id="qb6">When could you start?<i aria-hidden="true">+</i></button></h4><div class="ans" id="qa6" role="region" aria-labelledby="qb6"><div><p>[Your notice period or start date]</p></div></div></div>
+            </div>
+          </div>
+
+          <!-- Recommendations: add real quotes, then remove "hidden" -->
+          <div class="quotes-wrap" hidden>
+            <h3 class="h-md">What people I've worked with say</h3>
+            <div class="quotes">
+              <figure class="quote"><blockquote>“[Quote from your team lead at Power Brains]”</blockquote><figcaption><span class="ini" style="background: #57d687">TL</span><span><b>[Name]</b><small>[Team lead, Power Brains]</small></span></figcaption></figure>
+              <figure class="quote"><blockquote>“[Quote from the SVM client]”</blockquote><figcaption><span class="ini" style="background: #ff9f43">CL</span><span><b>[Name]</b><small>[Client, SVM]</small></span></figcaption></figure>
+              <figure class="quote"><blockquote>“[Quote from a teammate or professor]”</blockquote><figcaption><span class="ini" style="background: #6aa8ff">TM</span><span><b>[Name]</b><small>[Role]</small></span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 08 CONTACT ============ -->
+      <section class="sec" id="contact">
+        <div class="wrap">
+          <div class="eyebrow"><span>(Contact)</span><i></i><span>08</span></div>
+          <div class="ct-head">
+            <p class="lede">Open to Flutter and full-stack mobile roles, and freelance work. Pick whichever is easier for you.</p>
+            <h2 class="h-xxl">Let's hear what you're building.</h2>
+          </div>
+          <div class="ct-grid">
+            <div class="card ct-direct">
+              <h3><i style="background: #57d687"></i>Reach me directly</h3>
+              <button class="ct-row" type="button" id="copyEmail">
+                <span class="k">Email</span><span class="v">pandey.dipendra.np@gmail.com</span><span class="copy" id="copyLabel">Copy</span>
+              </button>
+              <a class="ct-row" href="https://wa.me/9779867318378"><span class="k">WhatsApp</span><span class="v">+977 9867318378</span><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+              <a class="ct-row" href="https://github.com/Dipu-111"><span class="k">GitHub</span><span class="v">github.com/Dipu-111</span><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+              <a class="ct-row" href="https://gitlab.com/dipendra0404"><span class="k">GitLab</span><span class="v">gitlab.com/dipendra0404</span><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+              <a class="ct-row" href="https://www.linkedin.com/in/dipendra-pandey-3ba68b373"><span class="k">LinkedIn</span><span class="v">Dipendra Pandey</span><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+            </div>
+            <div class="card ct-form">
+              <h3><i style="background: #0c111d"></i>Send a message</h3>
+              <form id="contactForm" novalidate>
+                <fieldset>
+                  <legend>I'm reaching out about</legend>
+                  <div class="topics">
+                    <button type="button" aria-pressed="true" data-topic="A full-time role">A full-time role</button>
+                    <button type="button" aria-pressed="false" data-topic="A freelance project">A freelance project</button>
+                    <button type="button" aria-pressed="false" data-topic="Just saying hi">Just saying hi</button>
+                  </div>
+                </fieldset>
+                <div class="two">
+                  <label>Your name<input name="name" required autocomplete="name" /></label>
+                  <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+                </div>
+                <label>Message<textarea name="message" required rows="4"></textarea></label>
+                <p class="form-err" id="formErr" role="alert"></p>
+                <button class="send" type="submit">Send message →</button>
+              </form>
+              <div class="sent" id="formSent" role="status" hidden>
+                <p class="big">Thanks<span id="sentName"></span>.</p>
+                <p>Your message is on its way. I'll reply to the email you gave.</p>
+                <button type="button" id="sendAnother">Send another</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ============ MORE APPS (personal projects, built from projects.json) ============ -->
-    <section class="section" id="more">
-      <div class="container">
-        <header class="section-head">
-          <div class="eyebrow">// side projects</div>
-          <h2>More apps</h2>
-          <p class="section-sub">
-            Personal projects built outside work, with the code on GitHub.
-          </p>
-        </header>
-        <div class="apps-grid" id="appsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section" id="experience">
-      <div class="container">
-        <header class="section-head">
-          <div class="eyebrow">// where I've worked</div>
-          <h2>Experience</h2>
-        </header>
-        <div class="xp">
-          <article class="xp-item">
-            <div class="xp-when">Jan 2026 – Present</div>
-            <div>
-              <h3>
-                Flutter Full-Stack Developer
-                <span>· Power Brains, Kathmandu</span>
-              </h3>
-              <ul>
-                <li>
-                  Build the Flutter apps and Flask APIs of a multi-module
-                  enterprise ERP (<b>SFA, CRM, ESS and PB Smart</b>), each used by
-                  <b>5 to 15+ client companies</b> with hundreds of users on
-                  Android and iOS.
-                </li>
-                <li>
-                  Backend: Flask REST APIs over Oracle with JWT auth, a central
-                  exception handler, error logging to file and bind-variable SQL
-                  against SQL injection.
-                </li>
-                <li>
-                  Moved the CRM/SFA and ERP apps from a separate build per client
-                  to one app each with service-name login, and built in-app
-                  updates: the app
-                  downloads the new APK from our backend and installs itself with
-                  open_filex.
-                </li>
-                <li>
-                  Built <b>PB Service Management</b> on my own for a client, app
-                  and API: QR rent collection, customer reports and gate ticket
-                  validation, with module-wise user rights.
-                </li>
-              </ul>
-            </div>
-          </article>
-          <article class="xp-item">
-            <div class="xp-when">2022 – 2026</div>
-            <div>
-              <h3>
-                B.Sc. CSIT <span>· Amrit Campus, Tribhuvan University</span>
-              </h3>
-              <ul>
-                <li>Final year, graduating 2026.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT (bento) ============ -->
-    <section class="section" id="about">
-      <div class="container">
-        <header class="section-head">
-          <div class="eyebrow">// get to know me</div>
-          <h2>About me</h2>
-        </header>
-        <div class="bento">
-          <div class="b b-photo">
-            <img
-              src="Myphoto.jpg"
-              alt="Dipendra Pandey"
-              width="640"
-              height="853"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="cap">
-              <b>Dipendra Pandey</b><span>Flutter full-stack dev</span>
-            </div>
+    <!-- ============ FOOTER ============ -->
+    <footer class="ft">
+      <div class="wrap">
+        <div class="ft-cta">
+          <div>
+            <p class="big">Need a Flutter developer this month?</p>
+            <p class="dim">I build the app and the API behind it.</p>
           </div>
-          <div class="b b-wide">
-            <h3>How I work</h3>
-            <p>
-              I like owning a feature end to end: the Flutter screen, the
-              Riverpod state behind it, the Flask endpoint it calls and the
-              Oracle query that answers. When something breaks in the field, I
-              want to be able to trace it through every layer.
-            </p>
-          </div>
-          <div class="b">
-            <h3>Mobile</h3>
-            <div class="chips">
-              <span>Flutter</span><span>Dart</span><span>Riverpod</span
-              ><span>GetX</span><span>Provider</span><span>Freezed</span>
-            </div>
-          </div>
-          <div class="b">
-            <h3>Backend &amp; data</h3>
-            <div class="chips">
-              <span>Flask</span><span>Django REST</span><span>Oracle</span
-              ><span>MySQL</span><span>SQLite</span><span>Hive</span>
-            </div>
-          </div>
-          <div class="b b-wide">
-            <h3>Currently learning</h3>
-            <div class="ticker">
-              <!-- the list is repeated once so the marquee loops seamlessly -->
-              <div class="ticker-track">
-                <span class="hot">Swift &amp; SwiftUI</span
-                ><span>System design</span
-                ><span>Advanced Flutter animations</span
-                ><span>CI/CD with GitHub Actions</span>
-                <span class="hot" aria-hidden="true">Swift &amp; SwiftUI</span
-                ><span aria-hidden="true">System design</span
-                ><span aria-hidden="true">Advanced Flutter animations</span
-                ><span aria-hidden="true">CI/CD with GitHub Actions</span>
-              </div>
-            </div>
-          </div>
-          <div class="b">
-            <h3>Tools &amp; workflow</h3>
-            <div class="chips">
-              <span>GitHub</span><span>GitLab</span><span>GitHub Actions</span
-              ><span>Postman</span><span>Figma</span>
-            </div>
+          <div class="row-gap">
+            <a class="btn solid" href="#contact" data-magnetic>Say hi →</a>
+            <a class="btn outline" href="Dipendra_Pandey_CV.pdf">Download CV</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT (chat app) ============ -->
-    <section class="section" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <header class="section-head">
-            <div class="eyebrow">// get in touch</div>
-            <h2>Let's build something.</h2>
-          </header>
-          <p>
-            Open to Flutter / full-stack mobile roles and freelance work. Send a
-            message from the phone, or reach me directly:
-          </p>
-          <div class="contact-links">
-            <div>
-              <b>email</b
-              ><a href="mailto:pandey.dipendra.np@gmail.com"
-                >pandey.dipendra.np@gmail.com</a
-              >
-            </div>
-            <div>
-              <b>whatsapp</b
-              ><a
-                href="https://wa.me/9779867318378"
-                target="_blank"
-                rel="noopener noreferrer"
-                >+977 9867318378</a
-              >
-            </div>
-            <div>
-              <b>github</b
-              ><a
-                href="https://github.com/Dipu-111"
-                target="_blank"
-                rel="noopener noreferrer"
-                >github.com/Dipu-111</a
-              >
-            </div>
-            <div>
-              <b>gitlab</b
-              ><a
-                href="https://gitlab.com/dipendra0404"
-                target="_blank"
-                rel="noopener noreferrer"
-                >gitlab.com/dipendra0404</a
-              >
-            </div>
-            <div>
-              <b>linkedin</b
-              ><a
-                href="https://www.linkedin.com/in/dipendra-pandey-3ba68b373"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Dipendra Pandey</a
-              >
-            </div>
-          </div>
+        <div class="ft-cols">
+          <nav aria-label="Pages"><span class="k">Pages</span><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#hiring">Hiring</a><a href="#contact">Contact</a></nav>
+          <nav aria-label="Elsewhere"><span class="k">Elsewhere</span><a href="https://github.com/Dipu-111">GitHub ↗</a><a href="https://gitlab.com/dipendra0404">GitLab ↗</a><a href="https://www.linkedin.com/in/dipendra-pandey-3ba68b373">LinkedIn ↗</a></nav>
+          <div><span class="k">Local time</span><span>Kathmandu · <span data-ktm>--:--</span></span><span class="dim">UTC +5:45</span></div>
+          <div><a class="btn outline small" href="#top">Back to top ↑</a></div>
         </div>
-
-        <div class="chat-phone">
-          <div class="phone-face">
-            <div class="screen">
-              <div class="notch"></div>
-              <div class="chat">
-                <div class="chat-head">
-                  <div class="av">DP</div>
-                  <div><b>Dipendra</b><small>● online</small></div>
-                </div>
-                <div class="msgs" id="msgs" aria-live="polite"></div>
-                <form class="composer" id="composer" autocomplete="on">
-                  <input
-                    id="chatInput"
-                    aria-label="Message"
-                    placeholder="Type your name…"
-                    required
-                  />
-                  <button type="submit" aria-label="Send">➤</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="container">
-        <span>© 2026 Dipendra Pandey</span>
-        <a href="#top">Back to top ↑</a>
+        <div class="ft-legal"><span>© 2026 Dipendra Pandey</span><span>Designed and built in Kathmandu</span></div>
+        <p class="ft-mark" aria-hidden="true">DIPENDRA</p>
       </div>
     </footer>
 
-    <!-- Full-size, tappable phone for small screens -->
-    <div
-      class="modal"
-      id="phoneModal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="App preview"
-    >
-      <div class="modal-scrim" data-close></div>
-      <div class="modal-phone">
-        <div class="big-phone">
-          <div class="phone-face">
-            <div class="screen">
-              <div class="notch"></div>
-              <div class="screen-inner" id="modalScreen"></div>
-            </div>
-          </div>
+    <!-- Back to top with scroll progress ring -->
+    <a class="to-top" id="toTop" href="#top" aria-label="Back to top">
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"></circle><circle id="topRing" cx="26" cy="26" r="23"></circle></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+    </a>
+
+    <!-- "View" cursor over the phones on fine pointers -->
+    <div class="cursor" id="cursor" aria-hidden="true"><span>Tap ↗</span></div>
+
+    <!-- ============ CTRL+K COMMAND MENU ============ -->
+    <dialog class="cmd" id="cmd" aria-label="Search the site">
+      <div class="cmd-box">
+        <label class="cmd-in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span class="sr-only">Search sections, apps and actions</span>
+          <input type="text" id="cmdInput" autocomplete="off" placeholder="try: Flutter apps" role="combobox" aria-expanded="true" aria-controls="cmdList" />
+          <kbd>Esc</kbd>
+        </label>
+        <div class="cmd-list" id="cmdList" role="listbox" aria-label="Results">
+          <p class="cmd-empty" id="cmdEmpty" hidden>Nothing matches. Try “apps” or “cv”.</p>
+          <p class="cmd-g" data-g="Jump to">Jump to</p>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#work"><i>W</i><span>Work</span><small>Featured apps</small></a>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#more"><i>A</i><span>More apps</span><small>Personal projects</small></a>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#experience"><i>E</i><span>Experience</span><small>Power Brains</small></a>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#about"><i>Ab</i><span>About</span><small></small></a>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#activity"><i>Ac</i><span>Activity</span><small>GitHub · GitLab · chess</small></a>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#hiring"><i>HR</i><span>For hiring managers</span><small>60-second summary, FAQ</small></a>
+          <a class="cmd-row" role="option" data-g="Jump to" href="#contact"><i>@</i><span>Contact</span><small>Say hi</small></a>
+          <p class="cmd-g" data-g="Apps">Apps</p>
+          <a class="cmd-row" role="option" data-g="Apps" data-case="sfa" href="#work"><i style="color: #57d687">SFA</i><span>SFA: Sales Force Automation</span><small>In production</small></a>
+          <a class="cmd-row" role="option" data-g="Apps" data-case="svm" href="#work"><i style="color: #ff9f43">SVM</i><span>SVM: Service Management</span><small>Solo · app + API</small></a>
+          <a class="cmd-row" role="option" data-g="Apps" data-case="crm" href="#work"><i style="color: #6aa8ff">CRM</i><span>CRM: Lead &amp; Customer Management</span><small>In production</small></a>
+          <a class="cmd-row" role="option" data-g="Apps" data-case="ess" href="#work"><i style="color: #f2b84b">ESS</i><span>ESS: Employee Self-Service</span><small>In production</small></a>
+          <a class="cmd-row" role="option" data-g="Apps" data-case="pbsmart" href="#work"><i style="color: #b98cff">PB</i><span>PB Smart: ERP Management App</span><small>In production</small></a>
+          <p class="cmd-g" data-g="Actions">Actions</p>
+          <a class="cmd-row" role="option" data-g="Actions" href="Dipendra_Pandey_CV.pdf"><i>CV</i><span>Download CV</span><small>PDF</small></a>
+          <a class="cmd-row" role="option" data-g="Actions" data-copy href="#contact"><i>@</i><span>Copy email</span><small>pandey.dipendra.np@gmail.com</small></a>
+          <a class="cmd-row" role="option" data-g="Actions" href="https://github.com/Dipu-111"><i>GH</i><span>Open GitHub</span><small>Dipu-111</small></a>
+          <a class="cmd-row" role="option" data-g="Actions" href="https://www.linkedin.com/in/dipendra-pandey-3ba68b373"><i>in</i><span>Open LinkedIn</span><small></small></a>
         </div>
-        <button class="modal-x" data-close>Close ✕</button>
+        <div class="cmd-foot"><span>↑ ↓ to move</span><span>Enter to open</span><span id="cmdCount"></span></div>
       </div>
-    </div>
+    </dialog>
 
-    <noscript>
-      <section class="section">
-        <div class="container">
-          <header class="section-head"><h2>Work</h2></header>
-          <p>
-            SFA (Sales Force Automation), CRM, ESS (Employee Self-Service) and
-            PB Smart ERP: production Flutter apps built at Power Brains with
-            Riverpod, Flask and Oracle. Plus PB Service Management, a rent
-            collection and ticket validation app I built on my own.
-          </p>
+    <!-- ============ FULLSCREEN MENU ============ -->
+    <dialog class="menu" id="menu" aria-label="Menu">
+      <div class="menu-top">
+        <span class="brand"><span class="dp">DP</span><span class="brand-name">Dipendra Pandey</span></span>
+        <button class="ib" type="button" data-close>Close <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="menu-body">
+        <nav aria-label="All sections">
+          <ol>
+            <li><a href="#about"><span>01</span>About</a></li>
+            <li><a href="#work"><span>02</span>Work</a></li>
+            <li><a href="#experience"><span>03</span>Experience</a></li>
+            <li><a href="#activity"><span>04</span>Activity</a></li>
+            <li><a href="#hiring"><span>05</span>For hiring managers</a></li>
+            <li><a href="#contact"><span>06</span>Contact</a></li>
+          </ol>
+        </nav>
+        <div class="menu-side">
+          <div><span class="k">Elsewhere</span><a href="https://github.com/Dipu-111">GitHub ↗</a><a href="https://gitlab.com/dipendra0404">GitLab ↗</a><a href="https://www.linkedin.com/in/dipendra-pandey-3ba68b373">LinkedIn ↗</a><a href="https://wa.me/9779867318378">WhatsApp ↗</a></div>
+          <div><span class="k">Kathmandu</span><span><span data-ktm>--:--</span> · UTC+5:45</span></div>
+          <a class="btn solid" href="Dipendra_Pandey_CV.pdf" data-magnetic>Download CV</a>
         </div>
-      </section>
-    </noscript>
+      </div>
+    </dialog>
 
-    <div class="fps" id="fps"></div>
+    <!-- ============ CASE STUDY (filled by js/site.js) ============ -->
+    <dialog class="cs" id="cs" aria-labelledby="csTitle">
+      <div class="cs-main">
+        <div class="cs-head">
+          <div>
+            <span class="cs-badge" id="csBadge"></span>
+            <h3 id="csTitle"></h3>
+            <p id="csDesc"></p>
+          </div>
+          <button class="x" type="button" data-close aria-label="Close">×</button>
+        </div>
+        <div class="switch cs-tabs" role="tablist" aria-label="Case study sections">
+          <button type="button" role="tab" aria-selected="true" data-tab="problem" id="csTabProblem">Problem</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="built">What I built</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="api">Behind the screen</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="stack">Stack</button>
+        </div>
+        <div class="cs-panel" id="csPanel" role="tabpanel"></div>
+        <div class="cs-nav">
+          <button type="button" class="btn outline small" id="csPrev"></button>
+          <button type="button" class="btn outline small" id="csNext"></button>
+        </div>
+      </div>
+      <div class="cs-side" id="csSide">
+        <div class="phone"><div class="screen"><div class="notch"></div><div class="screen-inner" id="csScreen"></div></div></div>
+        <p>Tap around, it works.</p>
+      </div>
+    </dialog>
   </body>
 </html>
