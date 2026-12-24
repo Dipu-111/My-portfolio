@@ -207,13 +207,24 @@
     if (img.naturalWidth) {
       // wider than the stage is tall, so the face fills the frame
       let ph = H * 1.34,
-        pw = ((ph * img.naturalWidth) / img.naturalHeight) * 1.12;
+        pw = ((ph * img.naturalWidth) / img.naturalHeight) * 1.12,
+        oy = -H * 0.14;
       if (pw > W * 1.1) {
+        // Narrow screens: the width is the limit, so fit the face in the band
+        // between the header and the name instead of bleeding off the top.
         pw = W * 1.1;
         ph = ((pw / 1.12) * img.naturalHeight) / img.naturalWidth;
+        const hd = document.querySelector(".hd");
+        const top = (hd ? hd.offsetHeight : 72) + 4,
+          bottom = word.offsetTop + word.offsetHeight * 0.2,
+          band = Math.max(120, bottom - top);
+        if (ph > band) {
+          ph = band;
+          pw = ((ph * img.naturalWidth) / img.naturalHeight) * 1.12;
+        }
+        oy = top + (band - ph) / 2;
       }
-      const ox = (W - pw) / 2,
-        oy = -H * 0.14;
+      const ox = (W - pw) / 2;
       const sw = Math.round(pw / gap),
         sh = Math.round(ph / gap);
       try {
