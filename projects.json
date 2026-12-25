@@ -14,9 +14,9 @@
       "data": "Oracle",
       "table": "attendance",
       "api": [
-        "POST /attendance/logout",
-        "GET /target-achieved",
-        "GET /pending-orders"
+        "POST /mobile_attendance_entry",
+        "POST /get_target_and_achieved_data",
+        "POST /get_sfa_pending_sales_orders"
       ]
     },
     "desc": "A field sales app for reps on the move: attendance with location, targets vs. achievement for calls, visits, sales and collections, beat plans and pending sales orders.",
@@ -69,7 +69,7 @@
       "apiName": "Flask REST",
       "data": "Oracle",
       "table": "leads",
-      "api": ["GET /leads/analysis", "GET /leads?type=", "POST /todo"]
+      "api": ["POST /get_all_leads", "POST /approve_lead_product", "POST /todo"]
     },
     "desc": "Manages the sales pipeline from lead capture to close: lead KPIs, timelines, quotations and win/loss dashboards.",
     "points": [],
@@ -112,9 +112,9 @@
       "data": "Oracle",
       "table": "sales_summary",
       "api": [
-        "GET /dashboard/sales",
-        "GET /quick-info/cash",
-        "GET /dispatch/today"
+        "POST /mobile_dashboard_sales_data_new",
+        "POST /cash_in_hand",
+        "POST /dispatch_report"
       ]
     },
     "desc": "The management app of the core ERP that SFA, CRM and ESS plug into: quick info across sales, collection, payment, purchase and production, with drill-down reports.",
