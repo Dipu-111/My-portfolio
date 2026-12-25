@@ -3,9 +3,9 @@
     "id": "sfa",
     "featured": true,
     "name": "SFA: Sales Force Automation",
-    "status": "In production",
+    "status": "Solo · client project",
     "accent": "#57d687",
-    "team": true,
+    "solo": "Built alone for a client.",
     "tags": ["Flutter", "Riverpod", "Flask", "Oracle"],
     "stack": {
       "ui": "Flutter",
@@ -21,7 +21,7 @@
     },
     "desc": "A field sales app for reps on the move: attendance with location, targets vs. achievement for calls, visits, sales and collections, beat plans and pending sales orders.",
     "points": [],
-    "impact": "I built live location monitoring, the beat-plan, price and \"more info\" tabs, sales-vs-collection charts, the product comparison table and the incentive screens.",
+    "impact": "I built the whole app myself for the client, including live location monitoring, the beat-plan, price and \"more info\" tabs, sales-vs-collection charts, the product comparison table and the incentive screens.",
     "solved": [
       "Being on Wi-Fi didn't mean the internet worked, so I built a network checker that probes Cloudflare (1.1.1.1) and Google (8.8.8.8) every 5 seconds and alerts the user when the connection drops. It now runs in both the CRM/SFA and ERP apps.",
       "Reps and managers work in the Nepali calendar, so I moved collection dates, months and sales reports to Bikram Sambat dates."
@@ -31,8 +31,9 @@
     "id": "svm",
     "featured": true,
     "name": "SVM: Service Management",
-    "status": "Solo · app + API",
+    "status": "Solo · client project",
     "accent": "#ff9f43",
+    "solo": "Built alone for a client: the Flutter app and the Flask API behind it.",
     "tags": ["Flutter", "Riverpod", "Dio", "QR Scanner", "Flask", "Oracle"],
     "stack": {
       "ui": "Flutter",
@@ -89,7 +90,7 @@
       "apiName": "Flask REST",
       "data": "Oracle",
       "table": "attendance_log",
-      "api": ["POST /ess/check-in", "GET /ess/summary", "POST /ess/leave"]
+      "api": ["POST /mobile_attendance_entry_ess", "POST /mobile_ess_dashboard_api", "POST /mobile_leaveentry"]
     },
     "desc": "A dedicated employee app split out of the ERP: check in/out with live location, attendance summary, leave and loan requests, and the holiday calendar.",
     "points": [],

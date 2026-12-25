@@ -159,7 +159,7 @@ function fillCase(newApp) {
       <p class="cs-note">Endpoint names from the real app. Request bodies and credentials are not shown.</p>`;
   else
     html = `<p class="cs-label">Stack</p><div class="cs-stack">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      <p class="small-dim">${p.team ? 'Built in a team at Power Brains. The parts listed under "What I built" are mine.' : "Built alone: the Flutter app and the Flask API behind it."}</p>`;
+      <p class="small-dim">${p.team ? 'Built in a team at Power Brains, where I work across the whole stack: app, API and database. The parts listed under "What I built" are mine.' : esc(p.solo || "A personal project, built alone.")}</p>`;
   const panel = $("#csPanel");
   panel.innerHTML = html;
   panel.style.animation = "none";
@@ -262,7 +262,7 @@ function paint() {
   const p = Math.min(1, Math.max(0, scrollY / max));
   bar.style.transform = `scaleX(${p.toFixed(4)})`;
   ring.style.strokeDashoffset = (144.5 * (1 - p)).toFixed(1);
-  toTop.classList.toggle("is-on", scrollY > 700);
+  toTop.classList.toggle("is-on", scrollY > innerHeight * 1.5);
   let active = "about";
   for (const id of SECS) {
     const el = document.getElementById(id);

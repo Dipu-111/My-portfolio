@@ -17,7 +17,7 @@
     />
     <meta
       property="og:description"
-      content="Full-stack mobile app developer at Power Brains. 2+ years of Flutter, 5 enterprise apps: SFA, CRM, ESS, PB Smart ERP and a service management app built solo."
+      content="Full-stack mobile app developer at Power Brains. 2+ years of Flutter, 5 production apps: CRM, ESS and PB Smart ERP in a team, SFA and a service management app built solo for clients."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -68,6 +68,11 @@
       } catch (e) {}
     </script>
     <script src="js/app-screens.js" defer></script>
+    <script src="js/app-sfa.js" defer></script>
+    <script src="js/app-erp.js" defer></script>
+    <script src="js/app-svm.js" defer></script>
+    <script src="js/app-crm.js" defer></script>
+    <script src="js/app-ess.js" defer></script>
     <script src="js/intro.js" defer></script>
     <script src="js/site.js" defer></script>
   </head>
@@ -189,7 +194,9 @@
         <canvas class="intro-canvas" aria-hidden="true"></canvas>
         <div class="intro-word">
           <h1 id="introTitle">
-            <span class="sr-only">Dipendra Pandey, full-stack mobile app developer</span>
+            <span class="sr-only"
+              >Dipendra Pandey, full-stack mobile app developer</span
+            >
             <span class="intro-letters" aria-hidden="true">DIPENDRA</span>
             <span class="intro-stick" aria-hidden="true"></span>
             <span class="intro-dot" aria-hidden="true"></span>
@@ -228,13 +235,13 @@
       >
         <div class="ticker-track" aria-hidden="true">
           <span>Flutter</span><span>Dart</span><span>Riverpod</span
-          ><span>Flask</span><span>FastAPI</span><span>Oracle</span><span>MySQL</span
-          ><span>Django REST</span><span>Hive</span><span>GetX</span
-          ><span>Freezed</span><span>GitHub Actions</span> <span>Flutter</span
-          ><span>Dart</span><span>Riverpod</span><span>Flask</span
-          ><span>FastAPI</span><span>Oracle</span><span>MySQL</span><span>Django REST</span
-          ><span>Hive</span><span>GetX</span><span>Freezed</span
-          ><span>GitHub Actions</span>
+          ><span>Flask</span><span>FastAPI</span><span>Oracle</span
+          ><span>MySQL</span><span>Django REST</span><span>Hive</span
+          ><span>GetX</span><span>Freezed</span><span>GitHub Actions</span>
+          <span>Flutter</span><span>Dart</span><span>Riverpod</span
+          ><span>Flask</span><span>FastAPI</span><span>Oracle</span
+          ><span>MySQL</span><span>Django REST</span><span>Hive</span
+          ><span>GetX</span><span>Freezed</span><span>GitHub Actions</span>
         </div>
       </div>
 
@@ -248,13 +255,13 @@
             <p
               class="statement"
               data-words
-              data-hi="Flutter,Flask,FastAPI,Oracle/MySQL,four,production,apps,on,my,own."
+              data-hi="Flutter,Flask,FastAPI,Oracle/MySQL,three,production,apps,on,my,own."
               data-hi-from="30"
             >
               I build mobile apps end-to-end: Flutter on the front, Flask and
-              FastAPI with Oracle/MySQL on the back. Right now I work on four production
-              apps in an enterprise ERP, and I built a service management app
-              for a client on my own.
+              FastAPI with Oracle/MySQL on the back. Right now I work on three
+              production apps in an enterprise ERP, and I built a field sales
+              app and a service management app for clients on my own.
             </p>
             <div class="row-gap">
               <a class="btn solid" href="#contact" data-magnetic>Say hi</a>
@@ -320,8 +327,9 @@
             <p class="mono-dim">02 / what I've shipped</p>
             <h2 id="workTitle" class="grad">Work</h2>
             <p>
-              Four production apps at Power Brains, and one I built alone for a
-              client. Tap the phones, they're the real screens rebuilt.
+              Three production apps built in a team at Power Brains, and two I
+              built alone for clients. Tap the phones, they're the real screens
+              rebuilt.
             </p>
           </div>
           <div class="wk-pin">
@@ -482,8 +490,8 @@
               <h3>Flutter Full-Stack Developer</h3>
               <p>
                 Building the Flutter apps and Flask APIs of a multi-module
-                enterprise ERP (SFA, CRM, ESS and PB Smart), each used by 5 to
-                15+ client companies with hundreds of users on Android and iOS.
+                enterprise ERP (CRM, ESS and PB Smart), each used by 5 to 15+
+                client companies with hundreds of users on Android, iOS and web.
               </p>
             </div>
           </li>
@@ -521,12 +529,12 @@
               <span class="yr">2026</span><span class="ms-tag">Solo</span>
             </div>
             <div class="ms-body">
-              <span class="when">Client project · solo</span>
-              <h3>Shipped PB Service Management</h3>
+              <span class="when">Client projects · solo</span>
+              <h3>Built SFA and PB Service Management</h3>
               <p>
-                Built the app and API on my own: QR rent collection, customer
-                reports and gate ticket validation, with module-wise user
-                rights.
+                Two client apps on my own. SFA: field sales with orders, targets
+                and live location. PB Service Management: QR rent collection and
+                gate ticket validation, app and API.
               </p>
             </div>
           </li>
@@ -772,13 +780,16 @@
               <li>
                 <span style="color: #ff9f43">02 · Shipped</span
                 ><b
-                  >Four production ERP apps in a team, plus a client app I built
-                  alone (app + API)</b
+                  >Three production ERP apps in a team, plus two client apps I
+                  built alone</b
                 >
               </li>
               <li>
                 <span style="color: #6aa8ff">03 · Stack</span
-                ><b>Flutter, Dart, Riverpod · Flask and FastAPI · Oracle and MySQL</b>
+                ><b
+                  >Flutter, Dart, Riverpod · Flask and FastAPI · Oracle and
+                  MySQL</b
+                >
               </li>
               <li>
                 <span style="color: #f2b84b">04 · Education</span
@@ -804,9 +815,9 @@
               <div>
                 <dt>Production apps</dt>
                 <dd>
-                  SFA, CRM, ESS and PB Smart, built in a team and used by 15+
-                  client companies. SVM, built alone for a client: the Flutter
-                  app and its Flask API.
+                  CRM, ESS and PB Smart, built in a team and used by 15+ client
+                  companies. SFA and SVM, built alone for clients; for SVM I
+                  also wrote the Flask API.
                 </dd>
               </div>
               <div>
@@ -861,7 +872,7 @@
                     aria-controls="qa1"
                     id="qb1"
                   >
-                    Can you build for both Android and iOS?<i aria-hidden="true"
+                    Can you build for Android, iOS and web?<i aria-hidden="true"
                       >+</i
                     >
                   </button>
@@ -869,8 +880,8 @@
                 <div class="ans" id="qa1" role="region" aria-labelledby="qb1">
                   <div>
                     <p>
-                      Yes. All five apps are Flutter, so one codebase ships to
-                      Android and iOS, and PB Smart also runs on the web.
+                      Yes. All five apps are Flutter, so one codebase runs on
+                      Android, iOS and the web.
                     </p>
                   </div>
                 </div>
@@ -890,7 +901,9 @@
                   <div>
                     <p>
                       Yes. I write REST APIs in Flask and FastAPI with JWT auth
-                      on Oracle and MySQL. For SVM I built the API myself, alongside the app.
+                      on Oracle and MySQL. For SVM I built the API myself,
+                      alongside the app, and in my team work I cover the whole
+                      stack too: app, API and database.
                     </p>
                   </div>
                 </div>
@@ -909,8 +922,9 @@
                 <div class="ans" id="qa3" role="region" aria-labelledby="qb3">
                   <div>
                     <p>
-                      Yes. SFA, CRM, ESS and PB Smart are in production at Power
-                      Brains and used by 15+ client companies.
+                      Yes. CRM, ESS and PB Smart are in production at Power
+                      Brains and used by 15+ client companies. I also built SFA
+                      and SVM alone for clients.
                     </p>
                   </div>
                 </div>
@@ -1011,8 +1025,8 @@
           </div>
           <div class="ct-head">
             <p class="lede">
-              Open to full-stack mobile app roles, and freelance work.
-              Pick whichever is easier for you.
+              Open to full-stack mobile app roles, and freelance work. Pick
+              whichever is easier for you.
             </p>
             <h2 class="h-xxl">Let's hear what you're building.</h2>
           </div>
@@ -1164,7 +1178,7 @@
             <p class="dim">I build the app and the API behind it.</p>
           </div>
           <div class="row-gap">
-            <a class="btn solid" href="#contact" data-magnetic>Say hi →</a>
+            <a class="btn solid" href="#contact" data-magnetic>Say hi</a>
             <a class="btn outline" href="Dipendra_Pandey_CV.pdf">Download CV</a>
           </div>
         </div>
@@ -1187,7 +1201,6 @@
             ><span>Kathmandu · <span data-ktm>--:--</span></span
             ><span class="dim">UTC +5:45</span>
           </div>
-          <div><a class="btn outline small" href="#top">Back to top ↑</a></div>
         </div>
         <div class="ft-legal">
           <span>© 2026 Dipendra Pandey</span
@@ -1286,7 +1299,7 @@
             href="#work"
             ><i style="color: #57d687">SFA</i
             ><span>SFA: Sales Force Automation</span
-            ><small>In production</small></a
+            ><small>Solo · client project</small></a
           >
           <a
             class="cmd-row"
@@ -1296,7 +1309,7 @@
             href="#work"
             ><i style="color: #ff9f43">SVM</i
             ><span>SVM: Service Management</span
-            ><small>Solo · app + API</small></a
+            ><small>Solo · client project</small></a
           >
           <a
             class="cmd-row"
